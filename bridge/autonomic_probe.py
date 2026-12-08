@@ -1135,14 +1135,14 @@ def zone_props(k):
     title, artist, album = three.get("line1") or "", three.get("line2") or "", three.get("line3") or ""
     length = np.get("length") or 0
     return {"PlayerState": STATE_MAP.get(z.get("state"), "Stopped"),
-            "Title": title, "Artist": artist, "Album": album,
+            # the Crestron Home now-playing card shows only Artist (big) and Album (below): put title over artist
+            "Title": title, "Artist": title, "Album": artist,
             "AlbumArtUrl": c.image_url(np.get("image_key")),
             "ElapsedSec": int(np.get("seek_position") or 0), "TrackSec": int(length),
             "ProgressBar": bool(length), "ActionsAvailable": acts,
             "ShuffleState": 1 if st.get("shuffle") else 0,
             "RepeatState": LOOP_TO_REPEAT.get(st.get("loop"), 0),
-            # Crestron shows text lines 2 and 3 (line 1 is "Track x of y" on a real MMS): title over artist
-            "TextLines": ["", title, artist, album], "MediaReady": bool(np),
+            "TextLines": [title, artist, album, ""], "MediaReady": bool(np),
             "PlayerName": z.get("display_name") or ""}
 
 
@@ -1178,8 +1178,7 @@ def cip_now_playing(k):
         return
     jb = 100 * ctrl_off(k)
     st = player_state(k)
-    # serial 131 is "Track x of y" on a real MMS and not shown; Crestron shows 132 big and 133 below it
-    lines = ["", st.get("Title") or "", st.get("Artist") or "", st.get("Album") or st.get("StationName") or ""]
+    lines = [st.get("Title") or "", st.get("Artist") or "", st.get("Album") or "", st.get("StationName") or ""]
     try:
         for i, t in enumerate(lines):
             sock.sendall(cip_serial(131 + i + jb, t[:180]))
