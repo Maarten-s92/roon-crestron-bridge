@@ -1154,6 +1154,9 @@ def refresh_control(k, push=True):
     if not changes:
         return
     st.update(changes)
+    if "Title" in changes or "TextLines" in changes:     # full now-playing text, for display debugging
+        log("NOWPLAY", "%s Title=%r Artist=%r Album=%r TextLines=%r" % (
+            cname(k), st.get("Title"), st.get("Artist"), st.get("Album"), st.get("TextLines")))
     if not push:
         return
     for sess in list(ACTIVE.get(k, ())):
