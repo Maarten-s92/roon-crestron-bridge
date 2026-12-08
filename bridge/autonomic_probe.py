@@ -1142,7 +1142,8 @@ def zone_props(k):
             "ProgressBar": bool(length), "ActionsAvailable": acts,
             "ShuffleState": 1 if st.get("shuffle") else 0,
             "RepeatState": LOOP_TO_REPEAT.get(st.get("loop"), 0),
-            "TextLines": [title, artist, album, ""], "MediaReady": bool(np),
+            # the room's Now Playing screen shows TextLines 2 and 3: title over artist there too
+            "TextLines": ["", title, artist, album], "MediaReady": bool(np),
             "PlayerName": z.get("display_name") or ""}
 
 
