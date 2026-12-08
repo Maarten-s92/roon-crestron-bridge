@@ -1,0 +1,567 @@
+{
+  "CrestronSerialDeviceApi": {
+    "DeviceSupport": {
+      "SupportsFeedback": true,
+      "SupportsDiscretePower": false,
+      "SupportsTogglePower": false,
+      "SupportsPowerFeedback": false,
+      "SupportsTemperatureFeedback": false,
+      "SupportsWarmUpTime": false,
+      "SupportsCoolDownTime": false,
+      "SupportsDisconnect": true,
+      "SupportsReconnect": true
+    },
+    "GeneralInformation": {
+      "DeviceType": "AV Switcher",
+      "Manufacturer": "Roon",
+      "BaseModel": "Matrix AV",
+      "VersionDate": "2026-12-08 21:32:36.000",
+      "DriverVersion": "1.0.0.0",
+      "SdkVersion": "5.0.0",
+      "Description": "Roon matrix (classic AV switcher): routing Player X to Output Y groups player Y with player X in Roon via the Roon bridge (Home Assistant add-on). Vibecoded proof of concept, not supported by Roon or Crestron.",
+      "Guid": "d0bdfcb7-f3d5-4abc-872b-19d7617d937c",
+      "DependencyGroup": "",
+      "Developer": {
+        "Company": "Private",
+        "Contact": "",
+        "Email": "",
+        "Website": "",
+        "PhoneNumber": ""
+      },
+      "SupportedSeries": [],
+      "SupportedModels": [
+        "Matrix AV"
+      ]
+    },
+    "Api": {
+      "Communication": {
+        "CommunicationType": 1,
+        "Protocol": -1,
+        "Baud": -1,
+        "Parity": -1,
+        "HwHandshake": -1,
+        "SwHandshake": -1,
+        "DataBits": 0,
+        "StopBits": -1,
+        "Port": 5005,
+        "EnableAutoPolling": false,
+        "EnableAutoReconnect": true,
+        "TimeBetweenCommands": 250,
+        "TimeBetweenCommandsOverride": 0,
+        "ResponseTimeout": 3000,
+        "WaitForResponse": false,
+        "IpProtocol": 0,
+        "IsUserAdjustable": false,
+        "Authentication": {
+          "Type": "None",
+          "Required": false
+        },
+        "IsSecure": false,
+        "UserAdjustableProperties": [],
+        "DeviceId": 0
+      },
+      "StandardCommands": {
+        "AudioVideoSwitcherRoute": {
+          "Command": "ROUTE_{input}_TO_{output}"
+        }
+      },
+      "CustomCommands": [],
+      "PowerWaitPeriod": {
+        "UseLocalWarmupTimer": false,
+        "WarmUpTime": 10,
+        "UseLocalCooldownTimer": false,
+        "CoolDownTime": 5
+      },
+      "Feedback": {
+        "Header": "->",
+        "ApiDelimiter": "\r",
+        "CommandAckNak": {
+          "Ack": "OK",
+          "Nak": "NOPE"
+        },
+        "PowerFeedback": {
+          "Feedback": {
+            "On": "ON",
+            "Off": "OFF"
+          },
+          "GroupHeader": "POW="
+        },
+        "TemperatureFeedback": {
+          "ValueGroupHeader": "TEMP=",
+          "UnitGroupHeader": "UNITS=",
+          "MetricIdentifer": "METRIC",
+          "StandardIdentifier": "STANDARD"
+        },
+        "RoutedExtenderFeedback": {
+          "GroupHeader": "ROUTED="
+        }
+      },
+      "AudioVideoSwitcher": {
+        "AutoDetectConfiguration": false,
+        "SupportsAudioBreakaway": true,
+        "NullInputIdentifier": "NONE",
+        "VolumeScalingInfo": {
+          "MaximumDeviceLevel": 100,
+          "MinimumDeviceLevel": -700,
+          "DeviceStepSize": 10
+        },
+        "BassScalingInfo": {
+          "MaximumDeviceLevel": 10,
+          "MinimumDeviceLevel": -10,
+          "DeviceStepSize": 1
+        },
+        "TrebleScalingInfo": {
+          "MaximumDeviceLevel": 10,
+          "MinimumDeviceLevel": -10,
+          "DeviceStepSize": 1
+        },
+        "RoutableOutputs": [
+          {
+            "ApiIdentifier": "OUTPUT#1",
+            "Id": "output1",
+            "Name": "Output 1",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 1 (Roon player 1)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 1"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#2",
+            "Id": "output2",
+            "Name": "Output 2",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 2 (Roon player 2)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 2"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#3",
+            "Id": "output3",
+            "Name": "Output 3",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 3 (Roon player 3)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 3"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#4",
+            "Id": "output4",
+            "Name": "Output 4",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 4 (Roon player 4)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 4"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#5",
+            "Id": "output5",
+            "Name": "Output 5",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 5 (Roon player 5)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 5"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#6",
+            "Id": "output6",
+            "Name": "Output 6",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 6 (Roon player 6)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 6"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#7",
+            "Id": "output7",
+            "Name": "Output 7",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 7 (Roon player 7)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 7"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          },
+          {
+            "ApiIdentifier": "OUTPUT#8",
+            "Id": "output8",
+            "Name": "Output 8",
+            "Manufacturer": "Roon",
+            "Model": "Roon zone",
+            "Type": "DirectOutput",
+            "AudioOutputDetails": [
+              {
+                "type": "Input1",
+                "description": "Output 8 (Roon player 8)",
+                "connector": "GenericAudio",
+                "friendlyName": "Output 8"
+              }
+            ],
+            "VideoOutputDetails": [],
+            "Ports": [],
+            "WarmUpTime": 5,
+            "CoolDownTime": 1,
+            "VolumeRampingRate": 250,
+            "BassRampingRate": 250,
+            "TrebleRampingRate": 250
+          }
+        ],
+        "RoutableInputs": [
+          {
+            "ApiIdentifier": "INPUT#1",
+            "Id": "input1",
+            "Name": "Player 1",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 1 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 1"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#2",
+            "Id": "input2",
+            "Name": "Player 2",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 2 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 2"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#3",
+            "Id": "input3",
+            "Name": "Player 3",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 3 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 3"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#4",
+            "Id": "input4",
+            "Name": "Player 4",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 4 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 4"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#5",
+            "Id": "input5",
+            "Name": "Player 5",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 5 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 5"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#6",
+            "Id": "input6",
+            "Name": "Player 6",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 6 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 6"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#7",
+            "Id": "input7",
+            "Name": "Player 7",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 7 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 7"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          },
+          {
+            "ApiIdentifier": "INPUT#8",
+            "Id": "input8",
+            "Name": "Player 8",
+            "Manufacturer": "Roon",
+            "Model": "Roon player",
+            "Type": "DirectInput",
+            "AudioInputDetails": [
+              {
+                "type": "Input1",
+                "description": "Player 8 (Roon source)",
+                "connector": "GenericAudio",
+                "friendlyName": "Player 8"
+              }
+            ],
+            "VideoInputDetails": [],
+            "Ports": []
+          }
+        ]
+      }
+    },
+    "UserAttributes": [
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER1_IP",
+        "Label": "Player 1 IP address",
+        "Description": "IP address of Roon player 1 (its emulated media player). Connect that source to input Player 1 and Output 1 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER2_IP",
+        "Label": "Player 2 IP address",
+        "Description": "IP address of Roon player 2 (its emulated media player). Connect that source to input Player 2 and Output 2 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER3_IP",
+        "Label": "Player 3 IP address",
+        "Description": "IP address of Roon player 3 (its emulated media player). Connect that source to input Player 3 and Output 3 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER4_IP",
+        "Label": "Player 4 IP address",
+        "Description": "IP address of Roon player 4 (its emulated media player). Connect that source to input Player 4 and Output 4 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER5_IP",
+        "Label": "Player 5 IP address",
+        "Description": "IP address of Roon player 5 (its emulated media player). Connect that source to input Player 5 and Output 5 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER6_IP",
+        "Label": "Player 6 IP address",
+        "Description": "IP address of Roon player 6 (its emulated media player). Connect that source to input Player 6 and Output 6 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER7_IP",
+        "Label": "Player 7 IP address",
+        "Description": "IP address of Roon player 7 (its emulated media player). Connect that source to input Player 7 and Output 7 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      },
+      {
+        "Type": "Custom",
+        "ParameterId": "PLAYER8_IP",
+        "Label": "Player 8 IP address",
+        "Description": "IP address of Roon player 8 (its emulated media player). Connect that source to input Player 8 and Output 8 to the room's Roon Zone Volume device. Leave empty if unused.",
+        "Persistent": true,
+        "RequiredForConnection": "None",
+        "Data": {
+          "DataType": "String",
+          "Mask": "",
+          "DefaultValue": ""
+        },
+        "TypeName": "Custom"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>RoonZoneVolume</RootNamespace>
+    <AssemblyName>AvReceiver_Roon_ZoneVolume_IP</AssemblyName>
+    <TargetFrameworks>net47</TargetFrameworks>
+    <LangVersion>7.3</LangVersion>
+    <Deterministic>false</Deterministic>
+    <NoStdLib>true</NoStdLib>
+    <NoConfig>true</NoConfig>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateSerializationAssemblies>Off</GenerateSerializationAssemblies>
+    <DebugType>portable</DebugType>
+    <Optimize>true</Optimize>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="mscorlib" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <PackageReference Include="Crestron.DeviceDrivers.DevKit" Version="30.0.9" />
+    <PackageReference Include="Crestron.DeviceDrivers.ManifestUtil" Version="30.0.9" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="$(AssemblyName).json" />
+  </ItemGroup>
+</Project>

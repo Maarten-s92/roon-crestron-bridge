@@ -1,0 +1,51 @@
+{
+  "SchemaVersion": "2.0",
+  "GeneralInformation": {
+    "MinSdkVersion": "30.0000.0000",
+    "DeviceType": "AV Receiver",
+    "Manufacturer": "Roon",
+    "BaseModel": "Zone Volume",
+    "OtherSupportedModels": [],
+    "SupportedSeries": [],
+    "DependencyGroup": "",
+    "Dependencies": [],
+    "Developer": {
+      "Company": "Private (vibecoded proof of concept)",
+      "Contact": "n/a",
+      "Email": "n/a",
+      "Website": "n/a",
+      "PhoneNumber": "n/a"
+    },
+    "DriverVersion": "0.1.5",
+    "VersionDate": "2026-11-30 00:00:00.000"
+  },
+  "ConfigurationSteps": {
+    "Items": [
+      {
+        "Id": "_Host_",
+        "UsageContext": "Network.Address",
+        "Title": "Roon zone IP address",
+        "Description": "IP address of this room's Roon media player (the emulated Autonomic MMS, e.g. 192.168.1.242).",
+        "Required": true,
+        "Persistent": true,
+        "ValueType": "String"
+      },
+      {
+        "Id": "_Port_",
+        "UsageContext": "Network.Port",
+        "Title": "Bridge port",
+        "Description": "HTTP port of the Roon bridge (5005).",
+        "Required": true,
+        "Persistent": true,
+        "ValueType": "Number",
+        "DefaultValue": "5005",
+        "MinValue": 1,
+        "MaxValue": 65535
+      }
+    ],
+    "Steps": [
+      { "StepId": "Transport", "Items": [ "_Host_", "_Port_" ] }
+    ],
+    "FirstStep": "Transport"
+  }
+}

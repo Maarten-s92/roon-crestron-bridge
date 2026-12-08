@@ -1,0 +1,61 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: input
+    id: when
+    attributes:
+      label: When did it happen?
+      description: Date and time, so the logs can be matched (or the note you used with /bugreport/mark).
+      placeholder: 2026-12-08 22:00
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Browse / search
+        - Now playing
+        - Transport (play, pause, next)
+        - Room power on/off
+        - Grouping (Matrix AV)
+        - Volume / mute (Zone Volume)
+        - Source offline / connection
+        - Crestron app crash
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: room
+    attributes:
+      label: Room / Roon zone
+      placeholder: Keuken
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: Steps in the Crestron Home app, one per line.
+      placeholder: |
+        1. Open Keuken
+        2. Select Roon
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Output of `http://<zone ip>:5005/bugreport?min=15` or the files from `bridge/bugreport.sh`. Check them for private data first.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag screenshots of the Crestron or Roon app here.

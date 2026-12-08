@@ -1,0 +1,10 @@
+bin/
+obj/
+*.pkg
+*.log
+*.pcap
+*.bak*
+__pycache__/
+*.store
+*.store.*
+.DS_Store
