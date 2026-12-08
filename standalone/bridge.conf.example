@@ -1,0 +1,20 @@
+# Roon Crestron Bridge - standalone configuration (copy to bridge.conf and edit).
+# Same settings as the Home Assistant add-on options.
+
+# Roon Core host:port (Roon > Settings > General shows the Core; port 9330 is the default)
+ROON_CORE="192.168.1.230:9330"
+# Crestron Home processor IP
+CRESTRON_PROCESSOR="192.168.1.200"
+# Network interface for the IP aliases; empty = interface of the default route
+INTERFACE=""
+# One free IP per Roon output (comma separated). They must not be used by anything else on the LAN
+# (keep them outside the DHCP range).
+ZONE_IPS="192.168.1.241,192.168.1.242,192.168.1.243,192.168.1.245"
+# Optional: fixed slot order, control=Roon output name (Main, Player_A, Player_B, ...)
+ZONE_MAP=""
+# Roon output names that should not appear in Crestron (comma separated)
+EXCLUDE=""
+# Seconds without playback before a room reports off and ungroups (0 = never)
+IDLE_OFF_SECONDS=300
+# Where the Roon token, zone mapping and log are kept
+STATE_DIR="./state"

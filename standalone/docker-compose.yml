@@ -1,0 +1,13 @@
+# Linux only (Docker Desktop on macOS/Windows has no real host networking).
+# 1. mkdir config && cp bridge.conf.example config/bridge.conf, edit it and set STATE_DIR="/config/state"
+# 2. docker compose up -d --build
+services:
+  roon-crestron-bridge:
+    build:
+      context: ..
+      dockerfile: standalone/Dockerfile
+    network_mode: host
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ./config:/config
+    restart: unless-stopped

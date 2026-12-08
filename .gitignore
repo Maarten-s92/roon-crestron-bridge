@@ -8,3 +8,6 @@ __pycache__/
 *.store
 *.store.*
 .DS_Store
+standalone/bridge.conf
+standalone/state/
+standalone/config/

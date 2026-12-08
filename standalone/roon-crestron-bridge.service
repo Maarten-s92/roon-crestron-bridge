@@ -1,0 +1,16 @@
+# systemd unit for a Linux host (e.g. a Raspberry Pi). Clone the repo to /opt/roon-crestron-bridge,
+# create standalone/bridge.conf, then:
+#   sudo cp standalone/roon-crestron-bridge.service /etc/systemd/system/
+#   sudo systemctl enable --now roon-crestron-bridge
+[Unit]
+Description=Roon Crestron Home bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/roon-crestron-bridge/standalone/run.sh /opt/roon-crestron-bridge/standalone/bridge.conf
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
