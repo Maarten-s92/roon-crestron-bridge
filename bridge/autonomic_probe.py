@@ -794,6 +794,24 @@ def describe_join(kind, join):
     return "?"
 
 
+CIP_TRANSPORT = {1: "play", 2: "pause", 3: "stop", 6: "next", 7: "previous"}
+
+
+def cip_transport(k, fn):
+    """Transport press on a CIP digital join (Crestron Home pauses this way when a room switches source or
+    turns off; the CRPC Pause is only used from the player screen)."""
+    action = CIP_TRANSPORT.get(fn)
+    c = ROON["client"]
+    oid = ROON["map"].get(k) if k is not None else None
+    if action is None or c is None or not oid:
+        return
+    log("ACTION", "%s %s (CIP join press) -> %s" % (cname(k), action, oid))
+    try:
+        c.control(oid, action)
+    except Exception as e:      # never let a Roon error drop the CIP connection
+        log("ERR", "%s %s: %s" % (cname(k), action, e))
+
+
 def config_reply(k, text):
     """Answer a Config command from Crestron Home's Autonomic.dll (Global:ProvidersList etc.)."""
     t = text.strip()
@@ -1502,7 +1520,9 @@ def cip_client(ipid, host, slot=None, src_ip=None):
                         if dtype in (0x00, 0x27) and len(payload) >= 6:
                             j = ((payload[5] & 0x7F) << 8 | payload[4]) + 1
                             val = not (payload[5] & 0x80)
-                            log("CIP-DIG", "join %d (%s) = %s" % (j, describe_join("digital", j), val))
+                            log("CIP-DIG", "%s join %d (%s) = %s" % (tag, j, describe_join("digital", j), val))
+                            if val:
+                                cip_transport(by_off.get(j // 100 - 1), j % 100)
                             continue
                         if dtype == 0x03 and payload[4:5] == b"\x16":
                             log("CIP", "update request finished -> sending Ready on Config joins")
