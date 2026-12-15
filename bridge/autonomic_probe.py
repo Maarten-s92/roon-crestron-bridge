@@ -573,12 +573,23 @@ def zone_api(local_ip, path):
     if action != "status":
         ZPOWER.setdefault(k, {"off": False, "idle_since": None, "last_cmd": 0})["last_cmd"] = time.time()
         log("ZONEAPI", "%s %s" % (cname(k), path))
+    now = time.time()
+    if out is None and action == "status":
+        # The output dropped out of Roon (player blip, Roon reconnect). Coming back online makes Crestron
+        # Home "externally route" the source, turn the room on and press Play, so ride out short gaps
+        # with the last known status.
+        last = LAST_STATUS.get(k)
+        if last and now - last[0] < STATUS_GRACE_SEC:
+            if not last[2]:
+                log("ZONEAPI", "%s gone from Roon, reporting last status for up to %ds" % (cname(k), STATUS_GRACE_SEC))
+                LAST_STATUS[k] = (last[0], last[1], True)
+            return 200, last[1]
     state = (z or {}).get("state") or "stopped"
     off = zone_power_state(k, state, z) if out is not None else False
     level = 0
     if has_vol and hi > lo:
         level = round(100.0 * (vol.get("value", lo) - lo) / (hi - lo))
-    return 200, {"name": (out or {}).get("display_name") or control_zone_name(k) or "",
+    res = {"name": (out or {}).get("display_name") or control_zone_name(k) or "",
                  "online": out is not None, "hasVolume": has_vol, "volume": level,
                  "muted": bool(vol.get("is_muted")),
                  "standby": off,
@@ -586,6 +597,15 @@ def zone_api(local_ip, path):
                  "canGroupWith": [ROON["names"].get(i, i) for i in (out or {}).get("can_group_with_output_ids", [])
                                   if i != oid],
                  "state": state}
+    if out is not None:
+        if LAST_STATUS.get(k, (0, None, False))[2]:
+            log("ZONEAPI", "%s back in Roon" % cname(k))
+        LAST_STATUS[k] = (now, res, False)
+    return 200, res
+
+
+LAST_STATUS = {}          # k -> (time, last status with the output present, gap logged)
+STATUS_GRACE_SEC = 120
 
 
 def http_server(port):
