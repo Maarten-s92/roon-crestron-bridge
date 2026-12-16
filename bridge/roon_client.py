@@ -42,6 +42,9 @@ class KvStore:
         os.replace(tmp, self.path)
 
 
+IDLE_SEC = 30
+
+
 class WebSocket:
     def __init__(self, host, port, path="/api"):
         self.sock = socket.create_connection((host, port), timeout=10)
@@ -58,14 +61,29 @@ class WebSocket:
         head, self.buf = resp.split(b"\r\n\r\n", 1)
         if b" 101 " not in head.split(b"\r\n")[0]:
             raise OSError("websocket handshake failed: %r" % head[:80])
-        self.sock.settimeout(None)
+        # never block forever: a half-open connection (core restarted without FIN) must be detected
+        self.sock.settimeout(IDLE_SEC)
+        try:
+            self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+        except OSError:
+            pass
+        self.pinged = False
         self.lock = threading.Lock()
 
     def _read(self, n):
         while len(self.buf) < n:
-            chunk = self.sock.recv(65536)
+            try:
+                chunk = self.sock.recv(65536)
+            except socket.timeout:
+                # idle: probe the core once with a websocket ping, give up if it stays silent
+                if self.pinged:
+                    raise OSError("no data from Roon core for %ds (dead connection)" % (2 * IDLE_SEC))
+                self.pinged = True
+                self.send(b"alive?", 0x9)
+                continue
             if not chunk:
                 raise OSError("websocket closed")
+            self.pinged = False
             self.buf += chunk
         out, self.buf = self.buf[:n], self.buf[n:]
         return out
